@@ -1,0 +1,29 @@
+{
+	"name": "brainbench",
+	"version": "0.1.0",
+	"description": "An eval for agents navigating a private markdown corpus via filesystem tools. GAIA is web. SWE-bench is code. BrainBench is prose.",
+	"type": "module",
+	"license": "MIT",
+	"author": "Daniel Hasson",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/dhasson04/brainbench.git"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"test": "bun test",
+		"bench": "bun run bench/harness.ts",
+		"stats": "bun run scripts/stats.ts corpus"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^0.71.0",
+		"gray-matter": "^4.0.3"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.13",
+		"@types/bun": "latest",
+		"typescript": "^5.9.3"
+	}
+}
