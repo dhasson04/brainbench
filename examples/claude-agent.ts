@@ -17,7 +17,7 @@ import { executeTool, TOOLS } from "../bench/tools";
 import type { AgentResult } from "../bench/types";
 import type { BrainStorage } from "../lib/storage";
 
-const MODEL = process.env.BRAINBENCH_AGENT_MODEL ?? "claude-sonnet-4-6-20250620";
+const MODEL = process.env.BRAINBENCH_AGENT_MODEL ?? "claude-haiku-4-5-20251001";
 const MAX_TURNS = 30;
 
 const SYSTEM_PROMPT = `You are answering questions about a private knowledge corpus — a markdown vault structured like a company's "second brain." Each file is a markdown document with YAML frontmatter (name, type, description, dates, sources) and a body with two sections separated by a "---" line: "Compiled Truth" (current synthesis) above, then "Timeline" (dated events) and "See Also" (related entities) below.

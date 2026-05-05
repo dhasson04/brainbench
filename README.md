@@ -4,7 +4,19 @@
 
 GAIA is web. SWE-bench is code. BrainBench is **prose**.
 
-> 🚧 v0.1.0 — repo skeleton with 5 example tasks. Full 50-task suite + baselines coming in v1.0.
+> v0.2.0 — 40 calibrated tasks (20 medium + 20 hard) across 9 capability tiers, multi-criteria grading (facts / forbidden_facts / files / LLM-judge). Baseline below. v1.0 (~100 tasks + baselines for Claude/GPT/Gemini) is next.
+
+## Baseline (v0.2.0)
+
+`claude-haiku-4-5` (agent) with `claude-sonnet-4-6` (judge):
+
+| Bucket | Score |
+|---|---|
+| Total | 31 / 40 (77.5%) |
+| Medium | 19 / 20 |
+| Hard | 12 / 20 |
+| **Best discrimination** (haiku 0/3) | contradiction tier |
+| **Hallucination caught** | quill not chartered, second CSM, EU residency |
 
 ---
 

@@ -84,12 +84,13 @@ async function main() {
 			result: agentResult,
 			passed: grade.passed,
 			grade_detail: grade.detail,
+			checks: grade.checks,
 			duration_ms,
 		};
 		results.push(taskResult);
 		const mark = grade.passed ? "✅" : "❌";
 		console.log(
-			`${mark} [${task.tier}] ${task.id}  (${duration_ms}ms, ${agentResult.tool_calls} tool calls)`,
+			`${mark} [${task.difficulty}/${task.tier}] ${task.id}  (${duration_ms}ms, ${agentResult.tool_calls} tool calls)`,
 		);
 		console.log(`   Q: ${task.question}`);
 		console.log(`   ${grade.detail}`);
@@ -101,16 +102,27 @@ async function main() {
 		passed: results.filter((r) => r.passed).length,
 		results,
 		by_tier: {},
+		by_difficulty: {},
 	};
 	for (const r of results) {
 		const tier = r.task.tier;
 		if (!summary.by_tier[tier]) summary.by_tier[tier] = { total: 0, passed: 0 };
 		summary.by_tier[tier].total++;
 		if (r.passed) summary.by_tier[tier].passed++;
+
+		const diff = r.task.difficulty;
+		if (!summary.by_difficulty[diff]) summary.by_difficulty[diff] = { total: 0, passed: 0 };
+		summary.by_difficulty[diff].total++;
+		if (r.passed) summary.by_difficulty[diff].passed++;
 	}
 
 	console.log("─".repeat(60));
 	console.log(`Score: ${summary.passed} / ${summary.total}`);
+	console.log("By difficulty:");
+	for (const [diff, counts] of Object.entries(summary.by_difficulty).sort()) {
+		console.log(`  ${diff.padEnd(14)} ${counts.passed} / ${counts.total}`);
+	}
+	console.log("By tier:");
 	for (const [tier, counts] of Object.entries(summary.by_tier).sort()) {
 		console.log(`  ${tier.padEnd(14)} ${counts.passed} / ${counts.total}`);
 	}
